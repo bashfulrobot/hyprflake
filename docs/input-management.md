@@ -123,7 +123,7 @@ hyprflake uses **Hyprland** from **nixpkgs** instead of the upstream flake:
 
 - You control Hyprland version via your nixpkgs version
 - No need to track the hyprland flake input separately
-- The desktop shell (DankMaterialShell) is built from `pkgs.dms-shell` +
+- The desktop shell (DankMaterialShell) is built from `pkgs.dux-shell` +
   `pkgs.quickshell` (nixpkgs), pinned via hyprflake's `dank-material-shell`
   input — you don't declare it yourself
 

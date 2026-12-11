@@ -40,9 +40,9 @@ online=0
 
 # DMS needs two independent checks, because two separate things move:
 #
-#   the shell package - pkgs.dms-shell, from nixpkgs. This is what actually
+#   the shell package - pkgs.dux-shell, from nixpkgs. This is what actually
 #       runs: modules/desktop/dank sets programs.dank-material-shell.package =
-#       pkgs.dms-shell, so only a nixpkgs bump moves it. nixpkgs lags upstream
+#       pkgs.dux-shell, so only a nixpkgs bump moves it. nixpkgs lags upstream
 #       releases, so the actionable signal is "nixos-unstable now ships newer
 #       than this flake builds", mirroring the Hyprland check below.
 #   the module pin - the dank-material-shell input, which supplies only the

@@ -108,7 +108,7 @@ one process. It replaces the previous waybar stack (waybar, swaync, swayosd,
 rofi, rofimoji, wlogout, hyprshell) plus hyprlock and hypridle.
 
 - `modules/desktop/dank/default.nix` imports DMS's `homeModules.dank-material-shell`,
-  runs `pkgs.dms-shell` + `pkgs.quickshell` (prebuilt from nixpkgs), autostarts
+  runs `pkgs.dux-shell` + `pkgs.quickshell` (prebuilt from nixpkgs), autostarts
   via its systemd user service (`dms.service`), and configures the idle ladder
   from `hyprflake.desktop.idle.*`.
 - The same module also imports DankSearch (`danksearch.homeModules.default`,
@@ -347,7 +347,7 @@ home-manager.sharedModules = [
 
 **Do not move back to hyprlang to satisfy a tool.** If something only reads hyprlang config (e.g. DMS's built-in keybinds cheatsheet, which parses `*.conf` `bind=` text — see the shortcuts-viewer note above), work around it on the Lua side rather than regressing the config format.
 
-**The Lua backend requires DMS from the flake input, not nixpkgs.** Under a Lua config, Hyprland evaluates IPC socket dispatch requests _as Lua_ — `dispatch workspace 3` becomes `return hl.dispatch(workspace 3)`, a syntax error. nixpkgs' `dms-shell` (1.4.6) sends those legacy strings, so clicking a workspace and selecting a window from the overview silently fail. DMS master (1.5-beta) fixed it: `HyprlandService.qml` emits `hl.dsp.*` Lua-form dispatch. So `modules/desktop/dank` pins `programs.dank-material-shell.package` to `hyprflakeInputs.dank-material-shell.packages.<system>.dms-shell` (the input tracks `master`, not `stable`). Quickshell stays on nixpkgs — the DMS flake no longer ships it. Revert both the input ref (`/master` → `/stable`) and the package (flake → `pkgs.dms-shell`) once the dual-path dispatch reaches a tagged DMS release. `hyprctl` itself is unaffected because `system/hyprctl-compat` already rewrites legacy `hyprctl dispatch <args>` as a Lua eval.
+**The Lua backend needs a DMS that emits Lua-form dispatch.** Under a Lua config, Hyprland evaluates IPC socket dispatch requests _as Lua_ — `dispatch workspace 3` becomes `return hl.dispatch(workspace 3)`, a syntax error. DMS 1.4.6 sent those legacy strings, so clicking a workspace and selecting a window from the overview silently failed; `HyprlandService.qml` emits `hl.dsp.*` Lua-form dispatch from v1.5.0 on. nixpkgs has carried that fix for a while, so `modules/desktop/dank` sets `programs.dank-material-shell.package = pkgs.dux-shell` and the `dank-material-shell` input supplies only the home-manager module (see `docs/workarounds.md` for the retired override). Quickshell also comes from nixpkgs — the DMS flake no longer ships it. `hyprctl` itself is unaffected because `system/hyprctl-compat` already rewrites legacy `hyprctl dispatch <args>` as a Lua eval.
 
 (Historically lua was first adopted because hyprshell needed runtime `eval hl.bind(...)`, which the hyprlang manager rejects. hyprshell has since been retired, but the deprecation above is now the standing reason.)
 

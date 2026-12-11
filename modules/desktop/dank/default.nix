@@ -370,14 +370,19 @@ in
             enable = true;
 
             # Shell from nixpkgs. It once came from the dank-material-shell
-            # input because nixpkgs' dms-shell (1.4.6) shipped the pre-Lua
-            # dispatch QML — HyprlandService.qml sent legacy `workspace N`
-            # strings that Hyprland's Lua config rejected — while the input's
-            # v1.5.0 emits `hl.dsp.*` Lua-form dispatch. nixpkgs' dms-shell has
-            # since reached v1.5.0 with the fix, so the package tracks nixpkgs
-            # again; the input is still consumed below for its home-manager
-            # module (and its greeter nixosModule elsewhere).
-            package = pkgs.dms-shell;
+            # input because the nixpkgs shell package (then `dms-shell`, 1.4.6)
+            # shipped the pre-Lua dispatch QML — HyprlandService.qml sent legacy
+            # `workspace N` strings that Hyprland's Lua config rejected — while
+            # the input's v1.5.0 emits `hl.dsp.*` Lua-form dispatch. nixpkgs has
+            # since caught up, so the package tracks nixpkgs again; the input is
+            # still consumed below for its home-manager module (and its greeter
+            # nixosModule elsewhere).
+            #
+            # nixpkgs renamed the attribute `dms-shell` -> `dux-shell` on
+            # 2026-10-20 (pkgs/top-level/aliases.nix). The old name still
+            # resolves, but only through a warnAlias, so it prints an
+            # "evaluation warning" on every consumer build.
+            package = pkgs.dux-shell;
 
             # Add QtMultimedia to the quickshell runtime DMS launches. DMS gates
             # every system sound on AudioService.soundsAvailable, which resolves

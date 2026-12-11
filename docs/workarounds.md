@@ -162,7 +162,8 @@ says it's safe to remove.
 ## DankMaterialShell pinned ahead of nixpkgs for Lua dispatch (RESOLVED)
 
 - **Resolved when nixpkgs' `dms-shell` reached `v1.5.0`.**
-  `modules/desktop/dank/default.nix` now sets `package = pkgs.dms-shell`
+  `modules/desktop/dank/default.nix` now sets `package = pkgs.dux-shell`
+  (nixpkgs renamed the attribute from `dms-shell` on 2026-10-20)
   again, and the `hyprflake-updates` "drop the override" check and the
   `just dms-check` recipe were removed. The `dank-material-shell` input
   stays pinned to `v1.5.0` for its home-manager module and greeter

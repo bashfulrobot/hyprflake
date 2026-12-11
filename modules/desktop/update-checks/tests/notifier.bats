@@ -4,7 +4,7 @@ setup() {
   mkdir -p "$TMP/bin"
 
   # Bake the tokens the Nix build would substitute. DMS_VERSION is the shell
-  # actually built (pkgs.dms-shell, from nixpkgs); DMS_PIN_VERSION is the
+  # actually built (pkgs.dux-shell, from nixpkgs); DMS_PIN_VERSION is the
   # flake input pin, which supplies only the home-manager/greeter modules.
   # They move independently, so the fixtures keep them distinct.
   sed -e 's/@@DMS_VERSION@@/1.5.0/' \
@@ -52,7 +52,7 @@ teardown() { rm -rf "$TMP"; }
   printf '%s' "$output" | grep -q 'just bump dank-material-shell'
 }
 
-# The shell package comes from nixpkgs (pkgs.dms-shell), not the pin, so the
+# The shell package comes from nixpkgs (pkgs.dux-shell), not the pin, so the
 # only thing that moves it is a nixpkgs bump. Without this check a newer
 # dms-shell in nixos-unstable went completely unreported.
 @test "nixpkgs dms-shell message names 'just update-input nixpkgs'" {

@@ -21,7 +21,7 @@ let
   cfg = config.hyprflake.desktop.updateChecks;
 
   # The shell that actually runs. modules/desktop/dank sets
-  # programs.dank-material-shell.package = pkgs.dms-shell, so the built version
+  # programs.dank-material-shell.package = pkgs.dux-shell, so the built version
   # tracks nixpkgs, not the pin. Reading the version off the *input* here made
   # the check report "up to date" whenever the pin was current, even with an
   # older nixpkgs shell installed.

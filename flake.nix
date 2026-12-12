@@ -39,8 +39,9 @@
       # home-manager module (modules/desktop/dank). The greeter nixosModule
       # used to live here too, but v1.6.0 split it out into the dank-greeter
       # input below (see nixosModules.greeter's builtins.warn in DMS's
-      # flake.nix). The dms-shell *package* now comes from nixpkgs
-      # (`pkgs.dms-shell`), which has caught up to v1.5.0 and carries the
+      # flake.nix). The shell *package* now comes from nixpkgs
+      # (`pkgs.dux-shell`, renamed from `dms-shell` there on 2026-10-20),
+      # which has caught up to v1.5.0 and carries the
       # Lua-config dispatch fix that once forced consuming the package from
       # here. Bump this pin with `just bump dank-material-shell` when a newer
       # DMS release is out; the hyprflake-updates timer flags that.

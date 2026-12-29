@@ -48,7 +48,6 @@ with pkgs; [
   nautilus
   nautilus-open-any-terminal
   file-roller
-  ranger
   libheif # HEIC image format support
   libheif.out # HEIC thumbnails in Nautilus
 
